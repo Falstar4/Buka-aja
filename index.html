@@ -1,0 +1,1677 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welcome To World 😚 | Blue Sea Edition</title>
+    <!-- Tailwind CSS untuk tata letak responsif & utilitas modern -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Fredoka & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome untuk ikon interaktif -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- =====================================================================
+         [FILE: joy.css] - Gaya Kustom, Tema Lautan Biru, Ombak & Gelembung
+         ===================================================================== -->
+    <style>
+        :root {
+            --bg-gradient: linear-gradient(180deg, #0284c7 0%, #0369a1 45%, #082f49 100%);
+            --card-bg: rgba(255, 255, 255, 0.14);
+            --card-border: rgba(255, 255, 255, 0.28);
+            --text-main: #ffffff;
+            --text-muted: #e0f2fe;
+            --accent: #38bdf8;
+        }
+
+        /* Personalisasi Tema: Laut Malam (Deep Midnight Ocean) */
+        [data-theme="night"] {
+            --bg-gradient: linear-gradient(180deg, #0f172a 0%, #1e1b4b 50%, #060913 100%);
+            --card-bg: rgba(30, 41, 59, 0.55);
+            --card-border: rgba(129, 140, 248, 0.32);
+            --text-main: #f8fafc;
+            --text-muted: #c7d2fe;
+            --accent: #818cf8;
+        }
+
+        /* Personalisasi Tema: Terumbu Karang (Tropical Lagoon) */
+        [data-theme="coral"] {
+            --bg-gradient: linear-gradient(180deg, #0d9488 0%, #0284c7 50%, #115e59 100%);
+            --card-bg: rgba(255, 255, 255, 0.16);
+            --card-border: rgba(94, 234, 212, 0.36);
+            --text-main: #ffffff;
+            --text-muted: #ccfbf1;
+            --accent: #2dd4bf;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: var(--bg-gradient);
+            color: var(--text-main);
+            min-height: 100vh;
+            overflow-x: hidden;
+            transition: background 0.6s ease;
+        }
+
+        h1, h2, h3, .font-display {
+            font-family: 'Fredoka', sans-serif;
+        }
+
+        /* Sinar Matahari Menembus Air Laut (Light Rays) */
+        .sun-rays {
+            position: fixed;
+            top: -10%;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 140vw;
+            height: 75vh;
+            background: radial-gradient(ellipse at top, rgba(186, 230, 253, 0.24) 0%, rgba(56, 189, 248, 0.06) 45%, transparent 75%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* Glassmorphism Card Laut */
+        .ocean-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid var(--card-border);
+            box-shadow: 0 12px 32px rgba(0, 15, 35, 0.25);
+            transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s ease;
+        }
+
+        .ocean-card:hover {
+            box-shadow: 0 16px 40px rgba(0, 20, 50, 0.35);
+        }
+
+        /* Animasi Gelembung Laut (Bubbles) */
+        .bubbles-container {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .bubble {
+            position: absolute;
+            bottom: -60px;
+            background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0.08));
+            border-radius: 50%;
+            opacity: 0.45;
+            animation: riseUp linear infinite;
+        }
+
+        @keyframes riseUp {
+            0% { transform: translateY(0) translateX(0) scale(0.8); opacity: 0; }
+            20% { opacity: 0.5; }
+            50% { transform: translateY(-50vh) translateX(18px) scale(1); }
+            80% { opacity: 0.4; }
+            100% { transform: translateY(-115vh) translateX(-15px) scale(1.15); opacity: 0; }
+        }
+
+        /* Animasi Ombak SVG */
+        .waves {
+            position: relative;
+            width: 100%;
+            height: 55px;
+            margin-bottom: -7px;
+        }
+        .parallax > use {
+            animation: move-forever 25s cubic-bezier(.55,.5,.45,.5) infinite;
+        }
+        .parallax > use:nth-child(1) { animation-delay: -2s; animation-duration: 7s; }
+        .parallax > use:nth-child(2) { animation-delay: -3s; animation-duration: 10s; }
+        .parallax > use:nth-child(3) { animation-delay: -4s; animation-duration: 13s; }
+        .parallax > use:nth-child(4) { animation-delay: -5s; animation-duration: 20s; }
+
+        @keyframes move-forever {
+            0% { transform: translate3d(-90px,0,0); }
+            100% { transform: translate3d(85px,0,0); }
+        }
+
+        /* Animasi Melayang Halus */
+        .float-anim {
+            animation: floatY 3.4s ease-in-out infinite;
+        }
+        @keyframes floatY {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-8px); }
+        }
+
+        /* Efek Kartu Memory Flip */
+        .memory-card {
+            perspective: 800px;
+            cursor: pointer;
+        }
+        .memory-inner {
+            transition: transform 0.45s cubic-bezier(0.4, 0.2, 0.2, 1);
+            transform-style: preserve-3d;
+            position: relative;
+            width: 100%;
+            height: 100%;
+        }
+        .memory-card.flipped .memory-inner {
+            transform: rotateY(180deg);
+        }
+        .memory-front, .memory-back {
+            position: absolute;
+            inset: 0;
+            backface-visibility: hidden;
+            border-radius: 0.85rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .memory-back {
+            transform: rotateY(180deg);
+        }
+
+        /* Transisi Alur Halaman Bertahap (Sequential Step) */
+        .step-section {
+            display: none;
+            animation: fadeSlideIn 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        .step-section.active {
+            display: block;
+        }
+        @keyframes fadeSlideIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Custom Range Slider untuk Mood */
+        input[type="range"] {
+            -webkit-appearance: none;
+            appearance: none;
+            background: rgba(255, 255, 255, 0.22);
+            height: 10px;
+            border-radius: 999px;
+            outline: none;
+        }
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 26px;
+            height: 26px;
+            border-radius: 50%;
+            background: #38bdf8;
+            border: 3px solid #ffffff;
+            cursor: pointer;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+            transition: transform 0.15s ease;
+        }
+        input[type="range"]::-webkit-slider-thumb:hover {
+            transform: scale(1.15);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: rgba(12, 74, 110, 0.4); }
+        ::-webkit-scrollbar-thumb { background: rgba(56, 189, 248, 0.6); border-radius: 999px; }
+    </style>
+</head>
+<body class="relative selection:bg-sky-300 selection:text-sky-950">
+
+    <!-- Efek Sinar Matahari & Gelembung Laut Otomatis -->
+    <div class="sun-rays" aria-hidden="true"></div>
+    <div id="bubblesContainer" class="bubbles-container" aria-hidden="true"></div>
+
+    <!-- Container Notifikasi Toast Real-Time -->
+    <div id="toastContainer" class="fixed top-24 right-4 z-50 flex flex-col gap-2 max-w-xs sm:max-w-sm pointer-events-none"></div>
+
+    <!-- =====================================================================
+         STATUS BAR ATAS MINIMAL (TANPA PILIHAN TAB HALAMAN!)
+         ===================================================================== -->
+    <header class="sticky top-0 z-40 backdrop-blur-lg bg-sky-950/60 border-b border-white/15">
+        <div class="max-w-5xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+            <!-- Brand / Judul -->
+            <div class="flex items-center gap-2.5">
+                <span class="text-2xl sm:text-3xl float-anim inline-block">🌊</span>
+                <div>
+                    <span class="font-display font-bold text-lg sm:text-xl tracking-wide bg-gradient-to-r from-white via-sky-200 to-cyan-300 bg-clip-text text-transparent">
+                        Welcome To World
+                    </span>
+                    <span class="hidden sm:inline-block ml-2 text-xs px-2 py-0.5 rounded-full bg-sky-400/20 border border-sky-300/30 text-sky-200">
+                        Blue Sea 😚
+                    </span>
+                </div>
+            </div>
+
+            <!-- Kontrol Global: Poin, Pemutar Musik (Sound/wonder.mp3), & Tema -->
+            <div class="flex items-center gap-2 sm:gap-3">
+                <!-- Badge Poin Real-Time -->
+                <div class="flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-amber-400/20 border border-amber-300/40 text-amber-200 font-bold text-xs sm:text-sm shadow-inner">
+                    <span>🪙</span>
+                    <span>Poin:</span>
+                    <span id="globalPointsDisplay">0</span>
+                </div>
+
+                <!-- Tombol Pemutar Musik (Sound/wonder.mp3 + Web Audio Synth) -->
+                <button id="musicToggleBtn" onclick="toggleOceanMusic()" 
+                    class="flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/15 hover:bg-white/25 border border-white/25 text-xs sm:text-sm font-medium transition active:scale-95"
+                    title="Putar Musik Laut (Sound/wonder.mp3)">
+                    <i id="musicIcon" class="fa-solid fa-music text-cyan-300"></i>
+                    <span class="hidden md:inline">wonder.mp3</span>
+                    <span id="musicStatusBadge" class="w-2 h-2 rounded-full bg-slate-400"></span>
+                </button>
+
+                <!-- Pemilih Tema Laut -->
+                <select id="themeSelector" onchange="changeOceanTheme(this.value)" aria-label="Pilih Tema Laut"
+                    class="px-2.5 py-1.5 rounded-full bg-white/15 hover:bg-white/25 border border-white/25 text-xs sm:text-sm text-white focus:outline-none cursor-pointer">
+                    <option value="day" class="text-slate-900">☀️ Laut Siang</option>
+                    <option value="night" class="text-slate-900">🌙 Laut Malam</option>
+                    <option value="coral" class="text-slate-900">🪸 Terumbu Karang</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- Indikator Progres Linear (Hanya Penunjuk Langkah, Bukan Tombol Lompat) -->
+        <div class="bg-sky-950/40 px-4 py-1.5 border-t border-white/10">
+            <div class="max-w-5xl mx-auto flex items-center justify-between gap-4">
+                <span id="stepIndicatorLabel" class="text-[11px] sm:text-xs font-semibold text-cyan-200 shrink-0">
+                    Langkah 1 dari 4 • Gerbang Samudra
+                </span>
+                <div class="w-full max-w-md h-2 rounded-full bg-white/15 overflow-hidden">
+                    <div id="linearProgressBar" class="h-full bg-gradient-to-r from-cyan-300 to-emerald-400 rounded-full transition-all duration-500" style="width: 25%"></div>
+                </div>
+                <span id="stepPercentLabel" class="text-[11px] font-bold text-white/80 shrink-0">25%</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Dekorasi Ombak SVG Atas -->
+    <div class="relative z-10 overflow-hidden pointer-events-none">
+        <svg class="waves" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+            viewBox="0 24 150 28" preserveAspectRatio="none" shape-rendering="auto">
+            <defs>
+                <path id="gentle-wave" d="M-160 44c30 0 58-18 88-18s 58 18 88 18 58-18 88-18 58 18 88 18 v44h-352z" />
+            </defs>
+            <g class="parallax">
+                <use xlink:href="#gentle-wave" x="48" y="0" fill="rgba(255,255,255,0.10)" />
+                <use xlink:href="#gentle-wave" x="48" y="3" fill="rgba(255,255,255,0.16)" />
+                <use xlink:href="#gentle-wave" x="48" y="5" fill="rgba(255,255,255,0.08)" />
+                <use xlink:href="#gentle-wave" x="48" y="7" fill="rgba(255,255,255,0.20)" />
+            </g>
+        </svg>
+    </div>
+
+    <!-- =====================================================================
+         KONTEN UTAMA (ALUR BERURUTAN 1 -> 2 -> 3 -> 4)
+         ===================================================================== -->
+    <main class="relative z-10 max-w-4xl mx-auto px-4 py-8 pb-24">
+
+        <!-- =================================================================
+             HALAMAN 1: ISI DATA DIRI (WELCOME GATE)
+             Setelah submit -> OTOMATIS PINDAH KE HALAMAN 2!
+             ================================================================= -->
+        <section id="step-1" class="step-section active">
+            <div class="text-center max-w-2xl mx-auto mb-7">
+                <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/15 border border-white/25 text-xs sm:text-sm text-sky-100 mb-3">
+                    <span>🐬 Portal Penyambutan Blue Sea</span>
+                </div>
+                <h1 class="text-3xl sm:text-5xl font-bold tracking-tight drop-shadow-md mb-2">
+                    Welcome To World <span class="inline-block hover:rotate-12 transition-transform">😚</span>
+                </h1>
+                <p class="text-sky-100/90 text-sm sm:text-base">
+                    Jelajahi Samudra Keceriaan! Kenalan singkat dulu yuk sebelum kamu masuk ke arena permainan dan membuka peti harta karun rahasia.
+                </p>
+            </div>
+
+            <div class="ocean-card rounded-3xl p-6 sm:p-8 max-w-2xl mx-auto">
+                <form id="profileForm" class="space-y-5" novalidate>
+                    <!-- 1. Nama Panggilan dengan Validasi Langsung -->
+                    <div>
+                        <label for="userName" class="block text-sm font-semibold mb-1.5">
+                            Nama Panggilan Kamu <span class="text-amber-300">*</span>
+                        </label>
+                        <div class="relative">
+                            <input type="text" id="userName" placeholder="Tulis nama panggilanmu di sini..."
+                                class="w-full px-4 py-3.5 rounded-2xl bg-white/15 border border-white/30 text-white placeholder-sky-200/60 focus:outline-none focus:ring-2 focus:ring-cyan-300 transition">
+                            <span id="nameValidBadge" class="absolute right-4 top-3.5 text-base hidden"></span>
+                        </div>
+                        <p id="nameHintMsg" class="text-xs text-amber-300 mt-1.5 hidden">
+                            Nama panggilan minimal 2 huruf ya biar ombaknya kenal kamu!
+                        </p>
+                    </div>
+
+                    <!-- 2. Hobi / Minat Utama (Pills Interaktif) -->
+                    <div>
+                        <label class="block text-sm font-semibold mb-2">
+                            Minat Utama Kamu Saat Ini <span class="text-amber-300">*</span>
+                        </label>
+                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5" id="hobbyPillsGrid">
+                            <button type="button" data-hobby="Teka-teki" onclick="selectHobbyPill(this)"
+                                class="hobby-pill p-3 rounded-2xl bg-white/10 hover:bg-white/25 border border-white/25 flex flex-col items-center gap-1 transition active:scale-95">
+                                <span class="text-2xl">🧩</span>
+                                <span class="text-xs font-semibold">Teka-teki</span>
+                            </button>
+                            <button type="button" data-hobby="Strategi" onclick="selectHobbyPill(this)"
+                                class="hobby-pill p-3 rounded-2xl bg-white/10 hover:bg-white/25 border border-white/25 flex flex-col items-center gap-1 transition active:scale-95">
+                                <span class="text-2xl">♟️</span>
+                                <span class="text-xs font-semibold">Strategi</span>
+                            </button>
+                            <button type="button" data-hobby="Santai" onclick="selectHobbyPill(this)"
+                                class="hobby-pill p-3 rounded-2xl bg-white/10 hover:bg-white/25 border border-white/25 flex flex-col items-center gap-1 transition active:scale-95">
+                                <span class="text-2xl">🏖️</span>
+                                <span class="text-xs font-semibold">Santai</span>
+                            </button>
+                            <button type="button" data-hobby="Musik/Puisi" onclick="selectHobbyPill(this)"
+                                class="hobby-pill p-3 rounded-2xl bg-white/10 hover:bg-white/25 border border-white/25 flex flex-col items-center gap-1 transition active:scale-95">
+                                <span class="text-2xl">🎶</span>
+                                <span class="text-xs font-semibold">Musik/Puisi</span>
+                            </button>
+                        </div>
+                        <p id="hobbyHintMsg" class="text-xs text-amber-300 mt-1.5 hidden">
+                            Pilih salah satu minat utamamu dulu ya!
+                        </p>
+                    </div>
+
+                    <!-- 3. Mood Hari Ini (Slider Interaktif) -->
+                    <div class="p-4 rounded-2xl bg-white/10 border border-white/20">
+                        <div class="flex justify-between items-center mb-2">
+                            <label for="moodSlider" class="text-sm font-semibold">Mood Kamu Hari Ini:</label>
+                            <span id="moodSliderDisplay" class="px-3 py-1 rounded-full bg-cyan-400/25 text-cyan-200 text-xs font-bold">
+                                😄 Senang
+                            </span>
+                        </div>
+                        <input type="range" id="moodSlider" min="1" max="4" value="1" oninput="updateMoodFromSlider(this.value)" class="w-full my-2">
+                        <div class="flex justify-between text-[11px] text-sky-200/80 px-1">
+                            <span>😄 Senang</span>
+                            <span>🧐 Penasaran</span>
+                            <span>😌 Santai</span>
+                            <span>🥺 Butuh Semangat</span>
+                        </div>
+                    </div>
+
+                    <!-- 4. Aksesoris Samudra Pilihan -->
+                    <div>
+                        <label for="oceanAccessory" class="block text-sm font-semibold mb-1.5">
+                            Pilih Aksesoris Samudra Favoritmu
+                        </label>
+                        <select id="oceanAccessory"
+                            class="w-full px-4 py-3 rounded-2xl bg-white/15 border border-white/30 text-white text-sm focus:outline-none focus:ring-2 focus:ring-cyan-300 cursor-pointer">
+                            <option value="Mutiara Biru 🦪" class="text-slate-900">🦪 Kalung Mutiara Biru</option>
+                            <option value="Kompas Emas 🧭" class="text-slate-900">🧭 Kompas Penjelajah Emas</option>
+                            <option value="Mahkota Karang 👑" class="text-slate-900">👑 Mahkota Terumbu Karang</option>
+                            <option value="Kerang Ajaib 🐚" class="text-slate-900">🐚 Kerang Pembawa Senyum</option>
+                        </select>
+                    </div>
+
+                    <!-- Tombol Submit -> Langsung Pindah ke Halaman 2 -->
+                    <button type="submit"
+                        class="w-full py-4 px-6 rounded-2xl bg-gradient-to-r from-cyan-400 to-sky-500 hover:from-cyan-300 hover:to-sky-400 text-sky-950 font-bold text-base sm:text-lg shadow-xl shadow-cyan-500/30 transition transform hover:-translate-y-0.5 active:scale-98 flex items-center justify-center gap-2.5">
+                        <span>Mulai Petualangan 🌊</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </form>
+            </div>
+        </section>
+
+        <!-- =================================================================
+             HALAMAN 2: ZONA MINIGAMES LAUT (5 PERMAINAN PILIH SENDIRI)
+             ================================================================= -->
+        <section id="step-2" class="step-section">
+            <!-- Sambutan Personal & Rekomendasi Cerdas -->
+            <div class="ocean-card rounded-3xl p-5 sm:p-6 mb-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+                <div class="flex items-center gap-3.5 text-center sm:text-left">
+                    <div id="p2AvatarBadge" class="w-14 h-14 rounded-2xl bg-gradient-to-br from-cyan-300 to-blue-500 flex items-center justify-center text-3xl shadow-md shrink-0">
+                        😄
+                    </div>
+                    <div>
+                        <h2 id="p2GreetingTitle" class="text-xl sm:text-2xl font-bold">Halo, Penjelajah! 👋</h2>
+                        <p id="p2RecommendationText" class="text-xs sm:text-sm text-cyan-200 mt-0.5">
+                            Pilih salah satu dari 5 minigames di bawah ini. Setiap menang dapat <strong>+10 Poin</strong>!
+                        </p>
+                    </div>
+                </div>
+                <span class="px-3.5 py-1.5 rounded-full bg-emerald-400/20 border border-emerald-300/35 text-emerald-200 text-xs font-bold shrink-0">
+                    🏆 +10 Poin / Menang
+                </span>
+            </div>
+
+            <!-- Kartu Pilihan 5 Minigames -->
+            <div class="grid grid-cols-2 sm:grid-cols-5 gap-2.5 mb-6">
+                <button onclick="selectGame('ttt')" id="game-tab-ttt"
+                    class="game-selector-btn p-3 rounded-2xl bg-white text-sky-950 font-bold text-xs sm:text-sm shadow-md transition flex flex-col items-center gap-1.5">
+                    <span class="text-2xl">🐚</span>
+                    <span>Tic-Tac-Toe</span>
+                </button>
+                <button onclick="selectGame('quiz')" id="game-tab-quiz"
+                    class="game-selector-btn p-3 rounded-2xl bg-white/15 hover:bg-white/25 text-white border border-white/20 font-semibold text-xs sm:text-sm transition flex flex-col items-center gap-1.5">
+                    <span class="text-2xl">🧩</span>
+                    <span>Teka-Teki Laut</span>
+                </button>
+                <button onclick="selectGame('guess')" id="game-tab-guess"
+                    class="game-selector-btn p-3 rounded-2xl bg-white/15 hover:bg-white/25 text-white border border-white/20 font-semibold text-xs sm:text-sm transition flex flex-col items-center gap-1.5">
+                    <span class="text-2xl">🔢</span>
+                    <span>Tebak Angka</span>
+                </button>
+                <button onclick="selectGame('memory')" id="game-tab-memory"
+                    class="game-selector-btn p-3 rounded-2xl bg-white/15 hover:bg-white/25 text-white border border-white/20 font-semibold text-xs sm:text-sm transition flex flex-col items-center gap-1.5">
+                    <span class="text-2xl">🐬</span>
+                    <span>Memory Laut</span>
+                </button>
+                <button onclick="selectGame('rps')" id="game-tab-rps"
+                    class="game-selector-btn col-span-2 sm:col-span-1 p-3 rounded-2xl bg-white/15 hover:bg-white/25 text-white border border-white/20 font-semibold text-xs sm:text-sm transition flex flex-col items-center gap-1.5">
+                    <span class="text-2xl">🐙</span>
+                    <span>Suit Gurita</span>
+                </button>
+            </div>
+
+            <!-- Arena Permainan Aktif -->
+            <div class="ocean-card rounded-3xl p-6 sm:p-8 min-h-[370px] flex flex-col justify-center mb-8">
+                
+                <!-- GAME 1: TIC-TAC-TOE LAUT -->
+                <div id="game-panel-ttt" class="game-panel max-w-md mx-auto w-full text-center">
+                    <h3 class="text-2xl font-bold mb-1">Tic-Tac-Toe Laut 🐚 vs ⭐</h3>
+                    <p id="tttStatus" class="text-sm text-cyan-200 mb-4">Giliranmu! Kamu adalah Kerang (🐚)</p>
+                    <div id="tttBoard" class="grid grid-cols-3 gap-3 max-w-[280px] mx-auto mb-5"></div>
+                    <button onclick="resetTTT()" class="px-5 py-2.5 rounded-xl bg-white/20 hover:bg-white/30 text-sm font-semibold transition">
+                        <i class="fa-solid fa-rotate-right mr-1"></i> Ulangi Papan
+                    </button>
+                </div>
+
+                <!-- GAME 2: TEKA-TEKI & KUIS SAMUDRA -->
+                <div id="game-panel-quiz" class="game-panel hidden max-w-xl mx-auto w-full">
+                    <div class="flex justify-between items-center mb-3">
+                        <span class="text-xs font-bold uppercase tracking-wider text-cyan-200">Teka-Teki & Kuis Samudra</span>
+                        <span id="quizCounter" class="text-xs px-2.5 py-1 rounded-full bg-white/15">Soal 1/5</span>
+                    </div>
+                    <div class="w-full h-2 rounded-full bg-white/15 mb-5">
+                        <div id="quizProgress" class="h-full bg-cyan-300 rounded-full transition-all" style="width: 20%"></div>
+                    </div>
+                    <h3 id="quizQuestion" class="text-xl sm:text-2xl font-bold mb-5 leading-snug">Pertanyaan...</h3>
+                    <div id="quizOptions" class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-4"></div>
+                    <p id="quizFeedback" class="text-sm font-semibold text-center min-h-[24px]"></p>
+                </div>
+
+                <!-- GAME 3: TEBAK ANGKA HARTA KARUN (1 - 50) -->
+                <div id="game-panel-guess" class="game-panel hidden max-w-md mx-auto w-full text-center">
+                    <div class="text-4xl mb-2">🧭</div>
+                    <h3 class="text-2xl font-bold mb-1">Tebak Angka Harta Karun</h3>
+                    <p class="text-sm text-sky-100/85 mb-4">
+                        Peti harta karun tersembunyi di kedalaman <strong>1 sampai 50</strong> meter. Tebak angkanya!
+                    </p>
+                    <div class="flex gap-2 max-w-xs mx-auto mb-4">
+                        <input type="number" id="guessInput" min="1" max="50" placeholder="1 - 50"
+                            class="w-full px-4 py-3 rounded-2xl bg-white/15 border border-white/30 text-center text-xl font-bold text-white focus:outline-none focus:ring-2 focus:ring-cyan-300">
+                        <button onclick="checkGuessNumber()"
+                            class="px-6 py-3 rounded-2xl bg-cyan-400 hover:bg-cyan-300 text-sky-950 font-bold transition shrink-0">
+                            Tebak!
+                        </button>
+                    </div>
+                    <div id="guessHintBox" class="p-3.5 rounded-2xl bg-white/10 border border-white/20 text-sm font-medium mb-3">
+                        Masukkan angka tebakanmu di atas!
+                    </div>
+                    <p class="text-xs text-sky-200">Percobaan: <span id="guessAttempts" class="font-bold">0</span> kali</p>
+                </div>
+
+                <!-- GAME 4: MEMORY CARD BIOTA LAUT -->
+                <div id="game-panel-memory" class="game-panel hidden max-w-md mx-auto w-full text-center">
+                    <div class="flex justify-between items-center mb-4">
+                        <h3 class="text-xl sm:text-2xl font-bold">Memory Biota Laut 🐬</h3>
+                        <button onclick="initMemoryGame()" class="px-3 py-1.5 rounded-xl bg-white/20 hover:bg-white/30 text-xs font-semibold">
+                            Acak Ulang
+                        </button>
+                    </div>
+                    <p class="text-xs text-sky-100/80 mb-4">Temukan 6 pasang biota laut yang sama untuk menang +10 Poin!</p>
+                    <div id="memoryGrid" class="grid grid-cols-4 gap-2.5 sm:gap-3 max-w-[340px] mx-auto"></div>
+                </div>
+
+                <!-- GAME 5: SUIT GURITA PINTAR (BEST OF 3) -->
+                <div id="game-panel-rps" class="game-panel hidden max-w-md mx-auto w-full text-center">
+                    <h3 class="text-2xl font-bold mb-1">Suit Gurita Pintar 🐙</h3>
+                    <p class="text-sm text-sky-100/85 mb-4">Menangkan 3 ronde melawan Kapten Gurita untuk dapat +10 Poin!</p>
+                    
+                    <div class="flex justify-center items-center gap-6 mb-5 p-4 rounded-2xl bg-white/10">
+                        <div>
+                            <p class="text-xs text-cyan-200">Kamu</p>
+                            <p id="rpsPlayerScore" class="text-3xl font-bold">0</p>
+                        </div>
+                        <span class="text-xl font-bold text-white/50">VS</span>
+                        <div>
+                            <p class="text-xs text-amber-200">Kapten Gurita 🐙</p>
+                            <p id="rpsCpuScore" class="text-3xl font-bold">0</p>
+                        </div>
+                    </div>
+
+                    <div id="rpsBattleDisplay" class="text-lg font-bold min-h-[32px] mb-4 text-cyan-200">
+                        Pilih jurus samudramu di bawah!
+                    </div>
+
+                    <div class="grid grid-cols-3 gap-3">
+                        <button onclick="playRPS('batu')" class="p-4 rounded-2xl bg-white/15 hover:bg-white/25 border border-white/25 transition active:scale-95 flex flex-col items-center gap-1">
+                            <span class="text-3xl">🪨</span>
+                            <span class="text-xs font-bold">Batu Karang</span>
+                        </button>
+                        <button onclick="playRPS('gunting')" class="p-4 rounded-2xl bg-white/15 hover:bg-white/25 border border-white/25 transition active:scale-95 flex flex-col items-center gap-1">
+                            <span class="text-3xl">✂️</span>
+                            <span class="text-xs font-bold">Capit Kepiting</span>
+                        </button>
+                        <button onclick="playRPS('kertas')" class="p-4 rounded-2xl bg-white/15 hover:bg-white/25 border border-white/25 transition active:scale-95 flex flex-col items-center gap-1">
+                            <span class="text-3xl">📜</span>
+                            <span class="text-xs font-bold">Jaring Laut</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tombol Lanjut ke Halaman 3 (Peti Hadiah) -->
+            <div class="flex flex-col sm:flex-row items-center justify-between gap-4 ocean-card rounded-3xl p-5">
+                <div class="text-center sm:text-left">
+                    <p class="font-bold text-sm sm:text-base">Sudah siap membuka Kotak Hadiah Misteri?</p>
+                    <p class="text-xs text-sky-100/80">Kotak pertamamu GRATIS! Kumpulkan lebih banyak poin kalau mau buka kotak lainnya.</p>
+                </div>
+                <button onclick="goToStep(3)"
+                    class="w-full sm:w-auto px-7 py-3.5 rounded-2xl bg-gradient-to-r from-amber-300 to-yellow-400 hover:from-amber-200 hover:to-yellow-300 text-slate-950 font-bold text-sm sm:text-base shadow-lg transition transform hover:-translate-y-0.5 active:scale-95 shrink-0">
+                    Lanjut ke Peti Hadiah 🎁 ➔
+                </button>
+            </div>
+        </section>
+
+        <!-- =================================================================
+             HALAMAN 3: PETI HADIAH MISTERI (1x GRATIS, SELANJUTNYA 10 POIN)
+             ================================================================= -->
+        <section id="step-3" class="step-section">
+            <div class="text-center max-w-2xl mx-auto mb-7">
+                <span id="giftFreeBadge" class="inline-block px-4 py-1 rounded-full bg-amber-400/25 border border-amber-300/40 text-amber-200 text-xs font-bold mb-2">
+                    🎁 Kotak Pertama GRATIS (1x)! Selanjutnya 10 Poin / Kotak
+                </span>
+                <h2 class="text-3xl sm:text-4xl font-bold mb-2">Kotak Hadiah Misteri 🎁</h2>
+                <p class="text-sm text-sky-100/85">
+                    Setiap kotak menyimpan kalimat spesial yang berbeda khusus untukmu. Kamu bisa membuka <strong>1 kotak secara gratis</strong>. Untuk membuka kotak lainnya, kumpulkan poin dulu dari minigames!
+                </p>
+            </div>
+
+            <!-- Grid 6 Kotak Hadiah -->
+            <div id="giftBoxesGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 mb-8">
+                <!-- Di-render secara dinamis via JS -->
+            </div>
+
+            <!-- Navigasi Alur Halaman 3: Kembali ke Minigames atau Lanjut ke Halaman Terakhir -->
+            <div class="flex flex-col sm:flex-row items-center justify-between gap-4 ocean-card rounded-3xl p-5">
+                <button onclick="goToStep(2)"
+                    class="w-full sm:w-auto px-5 py-3 rounded-2xl bg-white/15 hover:bg-white/25 border border-white/25 text-white font-semibold text-xs sm:text-sm transition flex items-center justify-center gap-2">
+                    <span>⬅ Kembali Main Minigames Kumpulin Poin</span>
+                </button>
+
+                <button onclick="goToStep(4)"
+                    class="w-full sm:w-auto px-7 py-3.5 rounded-2xl bg-gradient-to-r from-cyan-400 to-sky-500 hover:from-cyan-300 hover:to-sky-400 text-sky-950 font-bold text-sm sm:text-base shadow-lg transition transform hover:-translate-y-0.5 active:scale-95">
+                    Lanjut ke Halaman Terakhir (Puisi & Pantun) ✨ ➔
+                </button>
+            </div>
+        </section>
+
+        <!-- =================================================================
+             HALAMAN 4: PUISI & PANTUN TEMA "SMILE WORLD" + WHATSAPP
+             ================================================================= -->
+        <section id="step-4" class="step-section">
+            <div class="text-center max-w-2xl mx-auto mb-6">
+                <span class="inline-block px-3.5 py-1 rounded-full bg-cyan-400/20 border border-cyan-300/30 text-cyan-200 text-xs font-bold mb-2">
+                    ✨ Halaman Terakhir • Edisi Smile World
+                </span>
+                <h2 class="text-3xl sm:text-4xl font-bold mb-2">Puisi & Pantun Lautan Senyum 📜</h2>
+                <p class="text-sm text-sky-100/85">
+                    Untaian kata hangat bertema <strong>Smile World</strong> agar harimu selalu ceria secerah birunya samudra.
+                </p>
+            </div>
+
+            <!-- Filter Kategori & Pencarian Instan Tanpa Reload -->
+            <div class="flex flex-col sm:flex-row gap-3 justify-between items-center mb-6">
+                <div class="flex gap-2 w-full sm:w-auto justify-center">
+                    <button onclick="filterLiterary('all')" id="lit-filter-all"
+                        class="lit-filter-btn px-4 py-2 rounded-xl bg-white text-sky-950 font-bold text-xs transition">
+                        Semua (6)
+                    </button>
+                    <button onclick="filterLiterary('puisi')" id="lit-filter-puisi"
+                        class="lit-filter-btn px-4 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-white font-semibold text-xs transition">
+                        Puisi Smile World
+                    </button>
+                    <button onclick="filterLiterary('pantun')" id="lit-filter-pantun"
+                        class="lit-filter-btn px-4 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-white font-semibold text-xs transition">
+                        Pantun Ceria
+                    </button>
+                </div>
+
+                <div class="relative w-full sm:w-64">
+                    <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-3 text-sky-200/70 text-xs"></i>
+                    <input type="text" id="literarySearch" oninput="searchLiterary(this.value)" placeholder="Cari kata senyum, laut..."
+                        class="w-full pl-9 pr-4 py-2 rounded-xl bg-white/15 border border-white/25 text-xs sm:text-sm text-white placeholder-sky-200/60 focus:outline-none focus:ring-2 focus:ring-cyan-300">
+                </div>
+            </div>
+
+            <!-- Grid Kartu Puisi & Pantun (dengan Accordion & Tombol Suka/Poll) -->
+            <div id="literaryGrid" class="grid grid-cols-1 md:grid-cols-2 gap-5 mb-8">
+                <!-- Di-render via JS -->
+            </div>
+
+            <!-- Kartu Rekapitulasi Perjalanan & Smile Meter -->
+            <div class="ocean-card rounded-3xl p-6 mb-8">
+                <div class="flex flex-col sm:flex-row items-center justify-between gap-4">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-cyan-200">Catatan Perjalanan Samudramu</span>
+                        <h3 id="recapSummaryTitle" class="text-xl font-bold mt-0.5">Terima kasih sudah menjelajah!</h3>
+                        <p id="recapSummaryDetail" class="text-xs sm:text-sm text-sky-100/85 mt-1">
+                            Kamu telah mengumpulkan poin dan membuka kotak hadiah spesial.
+                        </p>
+                    </div>
+                    <div class="px-5 py-3 rounded-2xl bg-white/15 border border-white/25 text-center shrink-0">
+                        <span class="block text-[11px] text-cyan-200 uppercase font-bold">Smile Meter</span>
+                        <span class="text-2xl font-bold text-amber-300">100% 😚</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- GULIR TERAKHIR: TOMBOL BALAS KE WHATSAPP (082310811414) -->
+            <div class="ocean-card rounded-3xl p-8 text-center border-2 border-emerald-300/45 bg-gradient-to-br from-emerald-500/25 to-sky-600/35">
+                <div class="text-5xl mb-3 float-anim inline-block">💌</div>
+                <h3 class="text-2xl sm:text-3xl font-bold mb-2">Sudah Sampai di Ujung Samudra!</h3>
+                <p class="text-sm text-sky-100 max-w-lg mx-auto mb-6 leading-relaxed">
+                    Jangan lupa tersenyum hari ini ya! Kalau kamu mau balas pesan, cerita, atau kasih kesan setelah main di <strong>Welcome To World - Blue Sea</strong>, langsung klik tombol di bawah ini:
+                </p>
+                <button onclick="sendToWhatsApp()"
+                    class="inline-flex items-center justify-center gap-3 px-8 py-4 rounded-2xl bg-gradient-to-r from-emerald-400 to-green-500 hover:from-emerald-300 hover:to-green-400 text-slate-950 font-bold text-base sm:text-lg shadow-xl shadow-emerald-500/35 transition transform hover:-translate-y-1 active:scale-95">
+                    <i class="fa-brands fa-whatsapp text-2xl"></i>
+                    <span>Balas ke WhatsApp 💬</span>
+                </button>
+                <p class="text-xs text-emerald-200/95 mt-3 font-medium">
+                    Nomor Tujuan: <strong>082310811414</strong> • Pesan otomatis terisi sesuai datamu ✨
+                </p>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- =====================================================================
+         MODAL HADIAH MISTERI & MODAL POIN KURANG
+         ===================================================================== -->
+    <div id="giftModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/75 backdrop-blur-md">
+        <div class="ocean-card bg-sky-900/95 border-2 border-amber-300/50 rounded-3xl max-w-md w-full p-6 sm:p-8 text-center relative transform transition-all scale-95 opacity-0" id="giftModalBox">
+            <button onclick="closeGiftModal()" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center text-white">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <div id="modalGiftIcon" class="text-6xl mb-3 float-anim">🎁</div>
+            <span id="modalGiftBadge" class="inline-block px-3 py-1 rounded-full bg-amber-400/20 text-amber-200 text-xs font-bold mb-2">
+                Kotak Hadiah Terbuka!
+            </span>
+            <h3 id="modalGiftTitle" class="text-2xl font-bold text-white mb-3">Pesan Spesial Untukmu</h3>
+            <div class="p-5 rounded-2xl bg-white/15 border border-white/20 mb-6">
+                <p id="modalGiftMessage" class="text-base text-sky-50 leading-relaxed italic">
+                    "Kalimat manis muncul di sini..."
+                </p>
+            </div>
+            <button onclick="closeGiftModal()"
+                class="w-full py-3 rounded-2xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-sm transition">
+                Simpan di Hati & Tutup 😚
+            </button>
+        </div>
+    </div>
+
+    <!-- Modal Peringatan Poin Kurang (Mengajak Kembali ke Minigames) -->
+    <div id="needPointsModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/75 backdrop-blur-md">
+        <div class="ocean-card bg-sky-950/95 border-2 border-cyan-300/50 rounded-3xl max-w-md w-full p-6 sm:p-8 text-center relative">
+            <div class="text-5xl mb-3">🪙</div>
+            <h3 class="text-2xl font-bold text-white mb-2">Poinmu Belum Cukup Nih!</h3>
+            <p class="text-sm text-sky-100/90 leading-relaxed mb-6">
+                Kamu sudah memakai kesempatan <strong>1x buka gratis</strong>. Untuk membuka kotak hadiah lainnya, kamu butuh <strong>10 Poin</strong> dari arena Minigames!
+            </p>
+            <div class="flex flex-col sm:flex-row gap-2.5">
+                <button onclick="closeNeedPointsModal()"
+                    class="w-full py-3 rounded-2xl bg-white/15 hover:bg-white/25 text-white font-semibold text-sm transition">
+                    Nanti Saja
+                </button>
+                <button onclick="closeNeedPointsModal(); goToStep(2);"
+                    class="w-full py-3 rounded-2xl bg-cyan-400 hover:bg-cyan-300 text-sky-950 font-bold text-sm transition">
+                    ⬅ Kembali Main Minigames
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         [FILE: mizu.js] - Logika Aplikasi, Alur Step-by-Step, Audio & Minigames
+         ===================================================================== -->
+    <script>
+        /**
+         * =================================================================
+         * 1. STATE MANAGEMENT & LOCALSTORAGE (Simulasi Backend Database)
+         * =================================================================
+         */
+        const STORAGE_KEY = 'welcome_to_world_blue_sea_v2';
+
+        let appState = {
+            currentStep: 1,
+            user: {
+                name: '',
+                hobby: '',
+                mood: 'Senang',
+                moodEmoji: '😄',
+                accessory: 'Mutiara Biru 🦪',
+                isRegistered: false
+            },
+            points: 0,
+            theme: 'day',
+            unlockedGifts: [], // Menyimpan indeks kotak (0..5) yang sudah terbuka
+            likes: [18, 24, 15, 21, 19, 27]
+        };
+
+        function loadState() {
+            try {
+                const saved = localStorage.getItem(STORAGE_KEY);
+                if (saved) {
+                    const parsed = JSON.parse(saved);
+                    appState = { ...appState, ...parsed };
+                }
+            } catch (e) {
+                console.warn('Gagal memuat penyimpanan lokal:', e);
+            }
+        }
+
+        function saveState() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+                updateGlobalUI();
+            } catch (e) {
+                console.warn('Gagal menyimpan ke penyimpanan lokal:', e);
+            }
+        }
+
+        /**
+         * =================================================================
+         * 2. AUDIO ENGINE (Sound/wonder.mp3 + Web Audio Ocean Melody Synth)
+         * =================================================================
+         */
+        let isMusicPlaying = false;
+        let audioCtx = null;
+        let melodyInterval = null;
+        let htmlAudio = null;
+
+        function toggleOceanMusic() {
+            const icon = document.getElementById('musicIcon');
+            const badge = document.getElementById('musicStatusBadge');
+
+            if (isMusicPlaying) {
+                isMusicPlaying = false;
+                if (htmlAudio) htmlAudio.pause();
+                if (melodyInterval) {
+                    clearInterval(melodyInterval);
+                    melodyInterval = null;
+                }
+                icon.className = 'fa-solid fa-music text-cyan-300';
+                badge.className = 'w-2 h-2 rounded-full bg-slate-400';
+                showToast('Musik lautan dijeda 🔇', 'info');
+                return;
+            }
+
+            isMusicPlaying = true;
+            icon.className = 'fa-solid fa-volume-high text-emerald-300 animate-pulse';
+            badge.className = 'w-2 h-2 rounded-full bg-emerald-400 animate-ping';
+
+            try {
+                if (!htmlAudio) {
+                    htmlAudio = new Audio('Sound/wonder.mp3');
+                    htmlAudio.loop = true;
+                }
+                htmlAudio.play().then(() => {
+                    showToast('Memutar Sound/wonder.mp3 🎶', 'success');
+                }).catch(() => {
+                    startSynthOceanMelody();
+                    showToast('Memutar Melodi Blue Sea (wonder.mp3 synth) 🌊🎵', 'success');
+                });
+            } catch (e) {
+                startSynthOceanMelody();
+                showToast('Memutar Melodi Blue Sea 🌊🎵', 'success');
+            }
+        }
+
+        function startSynthOceanMelody() {
+            if (!audioCtx) {
+                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            }
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+
+            const notes = [523.25, 587.33, 659.25, 783.99, 880.00, 783.99, 659.25, 587.33];
+            let step = 0;
+
+            const playNote = () => {
+                if (!isMusicPlaying) return;
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(notes[step % notes.length], audioCtx.currentTime);
+
+                gain.gain.setValueAtTime(0.001, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.055, audioCtx.currentTime + 0.08);
+                gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.65);
+
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start();
+                osc.stop(audioCtx.currentTime + 0.7);
+                step++;
+            };
+
+            playNote();
+            melodyInterval = setInterval(playNote, 650);
+        }
+
+        function playSparkleSound() {
+            try {
+                if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = 'triangle';
+                osc.frequency.setValueAtTime(660, audioCtx.currentTime);
+                osc.frequency.exponentialRampToValueAtTime(1046.5, audioCtx.currentTime + 0.18);
+                gain.gain.setValueAtTime(0.08, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.25);
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start();
+                osc.stop(audioCtx.currentTime + 0.26);
+            } catch (e) {}
+        }
+
+        /**
+         * =================================================================
+         * 3. NAVIGASI BERTAHAP (SEQUENTIAL STEP FLOW - TANPA TAB MENU)
+         * =================================================================
+         */
+        function goToStep(stepNumber) {
+            appState.currentStep = stepNumber;
+            document.querySelectorAll('.step-section').forEach(sec => sec.classList.remove('active'));
+            const target = document.getElementById(`step-${stepNumber}`);
+            if (target) target.classList.add('active');
+
+            // Update Linear Progress Bar & Label Langkah
+            const stepTitles = {
+                1: 'Langkah 1 dari 4 • Isi Data Diri',
+                2: 'Langkah 2 dari 4 • Zona 5 Minigames Laut',
+                3: 'Langkah 3 dari 4 • Kotak Hadiah Misteri',
+                4: 'Langkah 4 dari 4 • Puisi & Pantun Smile World'
+            };
+            const percentages = { 1: 25, 2: 50, 3: 75, 4: 100 };
+
+            document.getElementById('stepIndicatorLabel').textContent = stepTitles[stepNumber];
+            document.getElementById('linearProgressBar').style.width = `${percentages[stepNumber]}%`;
+            document.getElementById('stepPercentLabel').textContent = `${percentages[stepNumber]}%`;
+
+            saveState();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function showToast(message, type = 'info') {
+            const container = document.getElementById('toastContainer');
+            const toast = document.createElement('div');
+            
+            const colors = {
+                success: 'bg-emerald-950/90 border-emerald-400 text-emerald-100',
+                warning: 'bg-amber-950/90 border-amber-400 text-amber-100',
+                info: 'bg-sky-950/90 border-cyan-400 text-sky-100'
+            };
+
+            toast.className = `pointer-events-auto px-4 py-3 rounded-2xl border shadow-xl backdrop-blur-md text-xs sm:text-sm font-medium flex items-center gap-2.5 transform transition-all duration-300 translate-x-8 opacity-0 ${colors[type] || colors.info}`;
+            toast.innerHTML = `<span>${type === 'success' ? '✨' : type === 'warning' ? '⚠️' : '🌊'}</span><span>${message}</span>`;
+
+            container.appendChild(toast);
+            requestAnimationFrame(() => {
+                toast.classList.remove('translate-x-8', 'opacity-0');
+            });
+
+            setTimeout(() => {
+                toast.classList.add('translate-x-8', 'opacity-0');
+                setTimeout(() => toast.remove(), 300);
+            }, 3200);
+        }
+
+        function changeOceanTheme(themeName) {
+            appState.theme = themeName;
+            document.documentElement.setAttribute('data-theme', themeName);
+            document.getElementById('themeSelector').value = themeName;
+            saveState();
+        }
+
+        function createOceanBubbles() {
+            const container = document.getElementById('bubblesContainer');
+            for (let i = 0; i < 18; i++) {
+                const bubble = document.createElement('div');
+                bubble.className = 'bubble';
+                const size = Math.random() * 28 + 10;
+                bubble.style.width = `${size}px`;
+                bubble.style.height = `${size}px`;
+                bubble.style.left = `${Math.random() * 100}%`;
+                bubble.style.animationDuration = `${Math.random() * 10 + 8}s`;
+                bubble.style.animationDelay = `${Math.random() * 8}s`;
+                container.appendChild(bubble);
+            }
+        }
+
+        function addPoints(amount, reason) {
+            appState.points += amount;
+            playSparkleSound();
+            saveState();
+            showToast(`+${amount} Poin! ${reason}`, 'success');
+        }
+
+        function updateGlobalUI() {
+            document.getElementById('globalPointsDisplay').textContent = appState.points;
+
+            if (appState.user.isRegistered) {
+                document.getElementById('p2AvatarBadge').textContent = appState.user.moodEmoji;
+                document.getElementById('p2GreetingTitle').textContent = `Halo, ${appState.user.name}! ${appState.user.moodEmoji}`;
+
+                const recMap = {
+                    'Teka-teki': 'Rekomendasi untukmu: Coba Teka-Teki Laut 🧩 & Tebak Angka 🔢!',
+                    'Strategi': 'Rekomendasi untukmu: Tantang bot di Tic-Tac-Toe 🐚 & Suit Gurita 🐙!',
+                    'Santai': 'Rekomendasi untukmu: Mainkan Memory Biota Laut 🐬 dengan santai!',
+                    'Musik/Puisi': 'Rekomendasi untukmu: Kumpulkan poin di minigames lalu nikmati Puisi Smile World!'
+                };
+                document.getElementById('p2RecommendationText').textContent =
+                    recMap[appState.user.hobby] || 'Pilih salah satu dari 5 minigames di bawah ini. Setiap menang dapat +10 Poin!';
+
+                // Update Rekap di Halaman 4
+                document.getElementById('recapSummaryTitle').textContent = `Terima kasih sudah menjelajah, ${appState.user.name}!`;
+                document.getElementById('recapSummaryDetail').textContent =
+                    `Mood: ${appState.user.mood} ${appState.user.moodEmoji} • Aksesoris: ${appState.user.accessory} • Total Poin: ${appState.points} • Peti Terbuka: ${appState.unlockedGifts.length}/6`;
+            }
+
+            // Update Badge Hadiah di Halaman 3
+            const giftBadge = document.getElementById('giftFreeBadge');
+            if (giftBadge) {
+                if (appState.unlockedGifts.length === 0) {
+                    giftBadge.textContent = '🎁 Kotak Pertama GRATIS (1x)! Selanjutnya 10 Poin / Kotak';
+                } else {
+                    giftBadge.textContent = `🔓 ${appState.unlockedGifts.length}/6 Kotak Terbuka • Kotak lainnya butuh 10 Poin`;
+                }
+            }
+
+            renderGiftBoxes();
+        }
+
+        /**
+         * =================================================================
+         * 4. HALAMAN 1: VALIDASI REAL-TIME & AUTO-PINDAH KE HALAMAN 2
+         * =================================================================
+         */
+        let selectedHobby = '';
+        let currentMoodLabel = 'Senang';
+        let currentMoodEmoji = '😄';
+
+        function selectHobbyPill(btn) {
+            document.querySelectorAll('.hobby-pill').forEach(b => {
+                b.classList.remove('bg-cyan-400/35', 'border-cyan-300', 'scale-105');
+                b.classList.add('bg-white/10', 'border-white/25');
+            });
+            btn.classList.remove('bg-white/10', 'border-white/25');
+            btn.classList.add('bg-cyan-400/35', 'border-cyan-300', 'scale-105');
+
+            selectedHobby = btn.getAttribute('data-hobby');
+            document.getElementById('hobbyHintMsg').classList.add('hidden');
+        }
+
+        function updateMoodFromSlider(val) {
+            const moods = {
+                '1': { label: 'Senang', emoji: '😄' },
+                '2': { label: 'Penasaran', emoji: '🧐' },
+                '3': { label: 'Santai', emoji: '😌' },
+                '4': { label: 'Butuh Semangat', emoji: '🥺' }
+            };
+            const chosen = moods[val] || moods['1'];
+            currentMoodLabel = chosen.label;
+            currentMoodEmoji = chosen.emoji;
+            document.getElementById('moodSliderDisplay').textContent = `${chosen.emoji} ${chosen.label}`;
+        }
+
+        function setupFormValidation() {
+            const nameInput = document.getElementById('userName');
+            const form = document.getElementById('profileForm');
+
+            nameInput.addEventListener('input', () => {
+                const val = nameInput.value.trim();
+                const hint = document.getElementById('nameHintMsg');
+                const badge = document.getElementById('nameValidBadge');
+                if (val.length >= 2) {
+                    hint.classList.add('hidden');
+                    badge.textContent = '✅';
+                    badge.classList.remove('hidden');
+                } else {
+                    hint.classList.remove('hidden');
+                    badge.textContent = '⚠️';
+                    badge.classList.remove('hidden');
+                }
+            });
+
+            form.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const nameVal = nameInput.value.trim();
+                const accessoryVal = document.getElementById('oceanAccessory').value;
+                let valid = true;
+
+                if (nameVal.length < 2) {
+                    document.getElementById('nameHintMsg').classList.remove('hidden');
+                    valid = false;
+                }
+                if (!selectedHobby) {
+                    document.getElementById('hobbyHintMsg').classList.remove('hidden');
+                    valid = false;
+                }
+
+                if (!valid) {
+                    showToast('Lengkapi nama panggilan & minat utamamu dulu ya!', 'warning');
+                    return;
+                }
+
+                appState.user = {
+                    name: nameVal,
+                    hobby: selectedHobby,
+                    mood: currentMoodLabel,
+                    moodEmoji: currentMoodEmoji,
+                    accessory: accessoryVal,
+                    isRegistered: true
+                };
+
+                playSparkleSound();
+                showToast(`Selamat datang ${nameVal}! Masuk ke Zona Minigames 🌊`, 'success');
+
+                // Langsung pindah otomatis ke Halaman 2 tanpa pilihan tab!
+                goToStep(2);
+            });
+        }
+
+        /**
+         * =================================================================
+         * 5. HALAMAN 2: 5 MINIGAMES INTERAKTIF (+10 POIN)
+         * =================================================================
+         */
+        function selectGame(gameKey) {
+            document.querySelectorAll('.game-panel').forEach(p => p.classList.add('hidden'));
+            document.getElementById(`game-panel-${gameKey}`).classList.remove('hidden');
+
+            document.querySelectorAll('.game-selector-btn').forEach(btn => {
+                btn.className = 'game-selector-btn p-3 rounded-2xl bg-white/15 hover:bg-white/25 text-white border border-white/20 font-semibold text-xs sm:text-sm transition flex flex-col items-center gap-1.5';
+            });
+            const activeBtn = document.getElementById(`game-tab-${gameKey}`);
+            activeBtn.className = 'game-selector-btn p-3 rounded-2xl bg-white text-sky-950 font-bold text-xs sm:text-sm shadow-md transition flex flex-col items-center gap-1.5 scale-105';
+        }
+
+        // --- GAME 1: TIC-TAC-TOE LAUT ---
+        let tttCells = Array(9).fill('');
+        let tttGameOver = false;
+
+        function renderTTT() {
+            const board = document.getElementById('tttBoard');
+            board.innerHTML = '';
+            tttCells.forEach((val, idx) => {
+                const btn = document.createElement('button');
+                btn.className = 'h-20 sm:h-24 rounded-2xl bg-white/15 hover:bg-white/25 border border-white/30 text-3xl sm:text-4xl flex items-center justify-center transition active:scale-95 shadow-inner';
+                btn.textContent = val;
+                btn.onclick = () => handleTTTMove(idx);
+                board.appendChild(btn);
+            });
+        }
+
+        function handleTTTMove(idx) {
+            if (tttCells[idx] !== '' || tttGameOver) return;
+            tttCells[idx] = '🐚';
+            renderTTT();
+
+            if (checkTTTWinner('🐚')) {
+                document.getElementById('tttStatus').textContent = 'Yeay! Kamu Menang! 🎉';
+                tttGameOver = true;
+                addPoints(10, 'Menang Tic-Tac-Toe Laut!');
+                return;
+            }
+            if (!tttCells.includes('')) {
+                document.getElementById('tttStatus').textContent = 'Seri! Ombaknya seimbang 🤝';
+                tttGameOver = true;
+                return;
+            }
+
+            document.getElementById('tttStatus').textContent = 'Bintang Laut (⭐) sedang berpikir...';
+            setTimeout(() => {
+                if (tttGameOver) return;
+                const emptyIndices = tttCells.map((v, i) => v === '' ? i : null).filter(v => v !== null);
+                if (emptyIndices.length > 0) {
+                    const aiPick = emptyIndices[Math.floor(Math.random() * emptyIndices.length)];
+                    tttCells[aiPick] = '⭐';
+                    renderTTT();
+                    if (checkTTTWinner('⭐')) {
+                        document.getElementById('tttStatus').textContent = 'Yah, Bintang Laut menang! Coba lagi yuk!';
+                        tttGameOver = true;
+                    } else if (!tttCells.includes('')) {
+                        document.getElementById('tttStatus').textContent = 'Seri! Coba lagi yuk 🤝';
+                        tttGameOver = true;
+                    } else {
+                        document.getElementById('tttStatus').textContent = 'Giliranmu! Kamu adalah Kerang (🐚)';
+                    }
+                }
+            }, 380);
+        }
+
+        function checkTTTWinner(player) {
+            const wins = [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+            return wins.some(combo => combo.every(i => tttCells[i] === player));
+        }
+
+        function resetTTT() {
+            tttCells = Array(9).fill('');
+            tttGameOver = false;
+            document.getElementById('tttStatus').textContent = 'Giliranmu! Kamu adalah Kerang (🐚)';
+            renderTTT();
+        }
+
+        // --- GAME 2: TEKA-TEKI & KUIS SAMUDRA ---
+        const oceanQuizzes = [
+            { q: 'Hewan laut apa yang punya 3 jantung dan darah berwarna biru?', options: ['Gurita 🐙', 'Hiu Putih 🦈', 'Kuda Laut 🐴', 'Penyu Hijau 🐢'], ans: 0 },
+            { q: 'Tebak-tebakan: Ikan apa yang paling sering berhenti di jalan?', options: ['Ikan Paus', 'Ikan Paus-e (Pause) ⏸️', 'Ikan Bandeng', 'Ikan Lele'], ans: 1 },
+            { q: 'Mamalia laut terbesar di dunia yang bernyanyi di samudra adalah...', options: ['Lumba-lumba', 'Paus Biru 🐋', 'Singa Laut', 'Dugong'], ans: 1 },
+            { q: 'Tebak-tebakan: Laut apa yang nggak pernah basah?', options: ['Laut Jawa', 'Laut Merah', 'Lautan Senyumanmu 😚', 'Laut Dalam'], ans: 2 },
+            { q: 'Hewan laut mana yang ayahnya mengerami telur di kantong perutnya?', options: ['Kuda Laut 🌊', 'Bintang Laut ⭐', 'Ubur-ubur 🪼', 'Kepiting 🦀'], ans: 0 }
+        ];
+        let currentQuizIdx = 0;
+
+        function renderQuiz() {
+            const item = oceanQuizzes[currentQuizIdx];
+            document.getElementById('quizCounter').textContent = `Soal ${currentQuizIdx + 1}/${oceanQuizzes.length}`;
+            document.getElementById('quizProgress').style.width = `${((currentQuizIdx + 1) / oceanQuizzes.length) * 100}%`;
+            document.getElementById('quizQuestion').textContent = item.q;
+            document.getElementById('quizFeedback').textContent = '';
+
+            const optContainer = document.getElementById('quizOptions');
+            optContainer.innerHTML = '';
+            item.options.forEach((opt, i) => {
+                const btn = document.createElement('button');
+                btn.className = 'p-3.5 rounded-2xl bg-white/15 hover:bg-white/25 border border-white/25 text-left text-sm font-semibold transition active:scale-98';
+                btn.textContent = opt;
+                btn.onclick = () => answerQuiz(i);
+                optContainer.appendChild(btn);
+            });
+        }
+
+        function answerQuiz(selectedIdx) {
+            const item = oceanQuizzes[currentQuizIdx];
+            const feedback = document.getElementById('quizFeedback');
+            if (selectedIdx === item.ans) {
+                feedback.textContent = '🎉 Tepat sekali! Kamu dapat +10 Poin!';
+                feedback.className = 'text-sm font-bold text-center text-emerald-300';
+                addPoints(10, 'Teka-Teki Samudra Terjawab!');
+                setTimeout(() => {
+                    currentQuizIdx = (currentQuizIdx + 1) % oceanQuizzes.length;
+                    renderQuiz();
+                }, 1000);
+            } else {
+                feedback.textContent = '😅 Kurang tepat nih, coba pilih jawaban lain!';
+                feedback.className = 'text-sm font-bold text-center text-amber-300';
+            }
+        }
+
+        // --- GAME 3: TEBAK ANGKA HARTA KARUN (1 - 50) ---
+        let secretTreasureDepth = Math.floor(Math.random() * 50) + 1;
+        let guessCount = 0;
+
+        function checkGuessNumber() {
+            const input = document.getElementById('guessInput');
+            const hintBox = document.getElementById('guessHintBox');
+            const val = parseInt(input.value, 10);
+
+            if (isNaN(val) || val < 1 || val > 50) {
+                hintBox.textContent = '⚠️ Masukkan angka valid antara 1 sampai 50 ya!';
+                return;
+            }
+
+            guessCount++;
+            document.getElementById('guessAttempts').textContent = guessCount;
+
+            if (val === secretTreasureDepth) {
+                hintBox.innerHTML = `🎉 <strong>KETEMU!</strong> Petinya ada di kedalaman <strong>${secretTreasureDepth} meter</strong>! (+10 Poin)`;
+                addPoints(10, 'Menemukan Kedalaman Harta Karun!');
+                secretTreasureDepth = Math.floor(Math.random() * 50) + 1;
+                guessCount = 0;
+                document.getElementById('guessAttempts').textContent = '0';
+                input.value = '';
+            } else if (val < secretTreasureDepth) {
+                const diff = secretTreasureDepth - val;
+                hintBox.textContent = diff <= 5
+                    ? `🔥 Panas! Hampir kena, menyelam sedikit lebih dalam dari ${val} meter!`
+                    : `⬆️ Terlalu dangkal! Coba menyelam lebih dalam dari ${val} meter.`;
+            } else {
+                const diff = val - secretTreasureDepth;
+                hintBox.textContent = diff <= 5
+                    ? `🔥 Panas! Hampir kena, naik sedikit lebih dangkal dari ${val} meter!`
+                    : `⬇️ Terlalu dalam! Coba naik lebih dangkal dari ${val} meter.`;
+            }
+        }
+
+        // --- GAME 4: MEMORY CARD BIOTA LAUT ---
+        const seaEmojis = ['🐬', '🐙', '🐢', '🦀', '🐳', '🐠'];
+        let flippedCards = [];
+        let matchedPairs = 0;
+        let lockBoard = false;
+
+        function initMemoryGame() {
+            const deck = [...seaEmojis, ...seaEmojis].sort(() => Math.random() - 0.5);
+            flippedCards = [];
+            matchedPairs = 0;
+            lockBoard = false;
+
+            const grid = document.getElementById('memoryGrid');
+            grid.innerHTML = '';
+
+            deck.forEach((emoji) => {
+                const card = document.createElement('div');
+                card.className = 'memory-card h-16 sm:h-20';
+                card.dataset.emoji = emoji;
+                card.innerHTML = `
+                    <div class="memory-inner">
+                        <div class="memory-front bg-gradient-to-br from-cyan-400/40 to-blue-600/50 border border-white/30 text-xl font-bold text-white/80">
+                            🌊
+                        </div>
+                        <div class="memory-back bg-white text-3xl shadow-md">
+                            ${emoji}
+                        </div>
+                    </div>
+                `;
+                card.onclick = () => flipMemoryCard(card);
+                grid.appendChild(card);
+            });
+        }
+
+        function flipMemoryCard(card) {
+            if (lockBoard || card.classList.contains('flipped')) return;
+            card.classList.add('flipped');
+            flippedCards.push(card);
+
+            if (flippedCards.length === 2) {
+                lockBoard = true;
+                const [c1, c2] = flippedCards;
+                if (c1.dataset.emoji === c2.dataset.emoji) {
+                    matchedPairs++;
+                    flippedCards = [];
+                    lockBoard = false;
+                    if (matchedPairs === seaEmojis.length) {
+                        setTimeout(() => {
+                            addPoints(10, 'Semua Pasangan Biota Laut Cocok!');
+                            initMemoryGame();
+                        }, 550);
+                    }
+                } else {
+                    setTimeout(() => {
+                        c1.classList.remove('flipped');
+                        c2.classList.remove('flipped');
+                        flippedCards = [];
+                        lockBoard = false;
+                    }, 720);
+                }
+            }
+        }
+
+        // --- GAME 5: SUIT GURITA PINTAR ---
+        let rpsPlayer = 0;
+        let rpsCpu = 0;
+
+        function playRPS(playerChoice) {
+            const choices = ['batu', 'gunting', 'kertas'];
+            const labels = { batu: '🪨 Batu', gunting: '✂️ Capit', kertas: '📜 Jaring' };
+            const cpuChoice = choices[Math.floor(Math.random() * 3)];
+            const display = document.getElementById('rpsBattleDisplay');
+
+            if (playerChoice === cpuChoice) {
+                display.textContent = `Seri! Kamu ${labels[playerChoice]} vs Gurita ${labels[cpuChoice]}`;
+                return;
+            }
+
+            const playerWins =
+                (playerChoice === 'batu' && cpuChoice === 'gunting') ||
+                (playerChoice === 'gunting' && cpuChoice === 'kertas') ||
+                (playerChoice === 'kertas' && cpuChoice === 'batu');
+
+            if (playerWins) {
+                rpsPlayer++;
+                display.textContent = `Poin untukmu! ${labels[playerChoice]} mengalahkan ${labels[cpuChoice]} ✨`;
+            } else {
+                rpsCpu++;
+                display.textContent = `Kapten Gurita unggul! ${labels[cpuChoice]} mengalahkan ${labels[playerChoice]} 🐙`;
+            }
+
+            document.getElementById('rpsPlayerScore').textContent = rpsPlayer;
+            document.getElementById('rpsCpuScore').textContent = rpsCpu;
+
+            if (rpsPlayer >= 3) {
+                addPoints(10, 'Mengalahkan Kapten Gurita!');
+                rpsPlayer = 0;
+                rpsCpu = 0;
+                setTimeout(() => {
+                    document.getElementById('rpsPlayerScore').textContent = '0';
+                    document.getElementById('rpsCpuScore').textContent = '0';
+                    display.textContent = 'Ronde baru! Pilih jurus samudramu lagi!';
+                }, 1100);
+            } else if (rpsCpu >= 3) {
+                showToast('Kapten Gurita menang ronde ini! Ayo balas di ronde berikutnya!', 'warning');
+                rpsPlayer = 0;
+                rpsCpu = 0;
+                setTimeout(() => {
+                    document.getElementById('rpsPlayerScore').textContent = '0';
+                    document.getElementById('rpsCpuScore').textContent = '0';
+                    display.textContent = 'Ronde baru! Pilih jurus samudramu lagi!';
+                }, 1100);
+            }
+        }
+
+        /**
+         * =================================================================
+         * 6. HALAMAN 3: 6 KOTAK HADIAH MISTERI (1x GRATIS, LALU 10 POIN)
+         * =================================================================
+         */
+        const giftBoxesData = [
+            {
+                title: 'Mutiara Senyum Pertama',
+                icon: '🦪',
+                message: '“Seperti lautan yang luas, kebaikan dan senyumanmu hari ini punya kekuatan untuk menenangkan siapa saja di dekatmu. Terima kasih sudah hadir di dunia ini!”'
+            },
+            {
+                title: 'Kompas Kebahagiaan',
+                icon: '🧭',
+                message: '“Nggak apa-apa kalau ombak hari ini terasa agak besar. Kamu jauh lebih kuat dari yang kamu kira, dan pelangi selalu menunggu setelah hujan reda.”'
+            },
+            {
+                title: 'Botol Pesan Rahasia',
+                icon: '🍾',
+                message: '“Kalau kamu lagi capek, istirahat sebentar ya. Dunia butuh versi dirimu yang bahagia dan tersenyum lepas tanpa beban!”'
+            },
+            {
+                title: 'Mahkota Bintang Laut',
+                icon: '👑',
+                message: '“Kamu itu unik, berharga, dan punya cahaya sendiri—persis seperti bintang laut yang tetap bersinar indah di dasar samudra biru.”'
+            },
+            {
+                title: 'Lentera Terumbu Karang',
+                icon: '🪸',
+                message: '“Semoga hal-hal kecil yang bikin kamu ketawa hari ini berlipat ganda datangnya di hari-hari berikutnya. Keep smiling, Smile World!”'
+            },
+            {
+                title: 'Harta Karun Samudra',
+                icon: '💎',
+                message: '“Selamat! Kamu berhasil membuka peti spesial. Ingat selalu: kebahagiaan terbesar dimulai dari senyuman tulusmu sendiri hari ini 😚🌊.”'
+            }
+        ];
+
+        function renderGiftBoxes() {
+            const grid = document.getElementById('giftBoxesGrid');
+            if (!grid) return;
+            grid.innerHTML = '';
+
+            const isFirstFree = appState.unlockedGifts.length === 0;
+
+            giftBoxesData.forEach((gift, idx) => {
+                const isOpened = appState.unlockedGifts.includes(idx);
+                const card = document.createElement('div');
+                card.className = `ocean-card rounded-3xl p-6 text-center flex flex-col justify-between transition transform hover:-translate-y-1.5 ${isOpened ? 'border-amber-300/60 bg-amber-400/15' : ''}`;
+
+                card.innerHTML = `
+                    <div>
+                        <div class="text-5xl mb-3 ${isOpened ? '' : 'float-anim'}">${isOpened ? gift.icon : '🎁'}</div>
+                        <span class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-bold mb-2 ${isOpened ? 'bg-emerald-400/25 text-emerald-200' : isFirstFree ? 'bg-cyan-400/25 text-cyan-200' : 'bg-amber-400/25 text-amber-200'}">
+                            ${isOpened ? 'Sudah Terbuka ✨' : isFirstFree ? 'GRATIS (1x Buka)' : 'Terkunci • 10 Poin 🪙'}
+                        </span>
+                        <h3 class="text-lg font-bold mb-2">${isOpened ? gift.title : `Kotak Hadiah #${idx + 1}`}</h3>
+                        <p class="text-xs text-sky-100/80 mb-5">
+                            ${isOpened ? 'Klik tombol di bawah untuk membaca ulang kalimat spesial di dalamnya.' : 'Berisi kalimat manis & penyemangat berbeda khusus untukmu.'}
+                        </p>
+                    </div>
+                    <button onclick="openGiftBox(${idx})"
+                        class="w-full py-2.5 px-4 rounded-xl font-bold text-xs sm:text-sm transition active:scale-95 ${isOpened ? 'bg-white/20 hover:bg-white/30 text-white' : 'bg-gradient-to-r from-amber-300 to-yellow-400 hover:from-amber-200 hover:to-yellow-300 text-slate-950 shadow-md'}">
+                        ${isOpened ? 'Baca Kalimat Lagi 📖' : isFirstFree ? 'Buka Gratis Sekarang! 🎁' : 'Buka dengan 10 Poin 🔓'}
+                    </button>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        function openGiftBox(idx) {
+            const gift = giftBoxesData[idx];
+            const alreadyOpened = appState.unlockedGifts.includes(idx);
+
+            if (!alreadyOpened) {
+                if (appState.unlockedGifts.length === 0) {
+                    // Kesempatan pertama GRATIS!
+                    appState.unlockedGifts.push(idx);
+                    saveState();
+                    playSparkleSound();
+                    showToast('Yeay! Kotak pertamamu terbuka GRATIS! 🎁', 'success');
+                } else {
+                    // Kotak berikutnya butuh 10 Poin
+                    if (appState.points < 10) {
+                        document.getElementById('needPointsModal').classList.remove('hidden');
+                        document.getElementById('needPointsModal').classList.add('flex');
+                        return;
+                    }
+                    appState.points -= 10;
+                    appState.unlockedGifts.push(idx);
+                    saveState();
+                    playSparkleSound();
+                    showToast('10 Poin ditukar! Kotak hadiah terbuka! ✨', 'success');
+                }
+            }
+
+            const userName = appState.user.name ? `Untuk ${appState.user.name} 🌊` : `Kotak #${idx + 1} Terbuka!`;
+            document.getElementById('modalGiftIcon').textContent = gift.icon;
+            document.getElementById('modalGiftBadge').textContent = userName;
+            document.getElementById('modalGiftTitle').textContent = gift.title;
+            document.getElementById('modalGiftMessage').textContent = gift.message;
+
+            const modal = document.getElementById('giftModal');
+            const box = document.getElementById('giftModalBox');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            requestAnimationFrame(() => {
+                box.classList.remove('scale-95', 'opacity-0');
+                box.classList.add('scale-100', 'opacity-100');
+            });
+        }
+
+        function closeGiftModal() {
+            const modal = document.getElementById('giftModal');
+            const box = document.getElementById('giftModalBox');
+            box.classList.add('scale-95', 'opacity-0');
+            box.classList.remove('scale-100', 'opacity-100');
+            setTimeout(() => {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            }, 200);
+        }
+
+        function closeNeedPointsModal() {
+            const modal = document.getElementById('needPointsModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        /**
+         * =================================================================
+         * 7. HALAMAN 4: PUISI & PANTUN "SMILE WORLD" + WHATSAPP (082310811414)
+         * =================================================================
+         */
+        const literaryWorks = [
+            {
+                type: 'puisi',
+                title: 'Samudra Tempat Pulang',
+                badge: 'Puisi Smile World',
+                shortText: 'Di bawah langit biru tanpa batas, biarkan resah larut bersama buih ombak...',
+                fullText: `Di bawah langit biru tanpa batas,\nBiarkan resah larut bersama buih ombak.\nSebab di dunia yang luas ini,\nSenyumanmu adalah cahaya paling hangat\nyang selalu dinanti pagi.\n\nSelamat datang di Smile World,\ntempat di mana bahagiamu selalu dirayakan.`
+            },
+            {
+                type: 'pantun',
+                title: 'Pantun Ombak Ceria',
+                badge: 'Pantun Smile World',
+                shortText: 'Ke pantai biru melihat penyu, ombak menari menyapa karang...',
+                fullText: `Ke pantai biru melihat penyu,\nOmbak menari menyapa karang.\nJangan lupa tebarkan senyum,\nBiar harimu makin gemilang! 🌊😚`
+            },
+            {
+                type: 'puisi',
+                title: 'Pesan dari Dasar Laut',
+                badge: 'Puisi Smile World',
+                shortText: 'Jika dunia terasa terlalu bising, dengarkanlah nyanyian tenang air laut...',
+                fullText: `Jika dunia terasa terlalu bising,\ndengarkanlah nyanyian tenang air laut.\nTak perlu terburu-buru menjadi sempurna,\ncukup tersenyum dan nikmati perjalananmu,\nkarena kamu sudah melangkah sejauh ini.`
+            },
+            {
+                type: 'pantun',
+                title: 'Pantun Lumba-Lumba',
+                badge: 'Pantun Smile World',
+                shortText: 'Lumba-lumba melompat tinggi, berenang riang di laut dalam...',
+                fullText: `Lumba-lumba melompat tinggi,\nBerenang riang di laut dalam.\nWalau tugas menumpuk hari ini,\nSenyummu manis bikin hati tentram! 🐬✨`
+            },
+            {
+                type: 'puisi',
+                title: 'Smile World Untukmu',
+                badge: 'Puisi Smile World',
+                shortText: 'Satu lengkung senyum di wajahmu mampu mengubah riak kecil menjadi melodi...',
+                fullText: `Satu lengkung senyum di wajahmu,\nmampu mengubah riak kecil menjadi melodi indah.\nTeruslah bersinar seperti birunya samudra,\nmenjadi alasan dunia ikut tersenyum bersamamu.`
+            },
+            {
+                type: 'pantun',
+                title: 'Pantun Bintang Laut',
+                badge: 'Pantun Smile World',
+                shortText: 'Beli kerang di tepi dermaga, angin sepoi membawa cerita...',
+                fullText: `Beli kerang di tepi dermaga,\nAngin sepoi membawa cerita.\nSelamat datang di dunia bahagia,\nMari tersenyum bersama-sama! 🐚💛`
+            }
+        ];
+
+        let currentLitFilter = 'all';
+        let currentLitQuery = '';
+        let expandedCards = {};
+
+        function renderLiterary() {
+            const grid = document.getElementById('literaryGrid');
+            if (!grid) return;
+
+            const filtered = literaryWorks
+                .map((item, originalIdx) => ({ ...item, originalIdx }))
+                .filter(item => {
+                    const matchType = currentLitFilter === 'all' || item.type === currentLitFilter;
+                    const q = currentLitQuery.toLowerCase();
+                    const matchText = item.title.toLowerCase().includes(q) || item.fullText.toLowerCase().includes(q);
+                    return matchType && matchText;
+                });
+
+            grid.innerHTML = '';
+            if (filtered.length === 0) {
+                grid.innerHTML = `<div class="col-span-full text-center py-8 text-sky-200 text-sm">Tidak ada puisi atau pantun yang cocok dengan pencarianmu 🌊</div>`;
+                return;
+            }
+
+            filtered.forEach(item => {
+                const isExpanded = expandedCards[item.originalIdx] !== false; // Default terbuka agar langsung terbaca indah
+                const likeCount = appState.likes[item.originalIdx] || 15;
+
+                const card = document.createElement('article');
+                card.className = 'ocean-card rounded-3xl p-6 flex flex-col justify-between';
+                card.innerHTML = `
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-3">
+                            <span class="inline-block px-3 py-1 rounded-full text-[11px] font-bold ${item.type === 'pantun' ? 'bg-cyan-400/20 text-cyan-200' : 'bg-amber-400/20 text-amber-200'}">
+                                ${item.badge}
+                            </span>
+                            <button onclick="toggleAccordion(${item.originalIdx})" class="text-xs text-sky-200 hover:text-white underline">
+                                ${isExpanded ? 'Ringkas' : 'Baca Penuh'}
+                            </button>
+                        </div>
+                        <h3 class="text-xl font-bold mb-3">${item.title}</h3>
+                        <p class="text-sm text-sky-50/95 whitespace-pre-line leading-relaxed font-medium bg-white/10 p-4 rounded-2xl border border-white/15 mb-4">
+                            ${isExpanded ? item.fullText : item.shortText}
+                        </p>
+                    </div>
+                    <div class="flex items-center justify-between pt-2 border-t border-white/15">
+                        <span class="text-xs text-sky-200/80">Tema: Smile World 😚</span>
+                        <button onclick="likeLiterary(${item.originalIdx})"
+                            class="px-3.5 py-1.5 rounded-full bg-white/15 hover:bg-pink-500/30 border border-white/20 text-xs font-bold flex items-center gap-1.5 transition active:scale-90">
+                            <span>💖</span>
+                            <span>Suka (${likeCount})</span>
+                        </button>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        function toggleAccordion(idx) {
+            expandedCards[idx] = expandedCards[idx] === false ? true : false;
+            renderLiterary();
+        }
+
+        function likeLiterary(idx) {
+            appState.likes[idx] = (appState.likes[idx] || 15) + 1;
+            playSparkleSound();
+            saveState();
+            renderLiterary();
+            showToast('Terima kasih sudah menyukai karya ini! 💖', 'success');
+        }
+
+        function filterLiterary(type) {
+            currentLitFilter = type;
+            document.querySelectorAll('.lit-filter-btn').forEach(btn => {
+                btn.className = 'lit-filter-btn px-4 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-white font-semibold text-xs transition';
+            });
+            document.getElementById(`lit-filter-${type}`).className = 'lit-filter-btn px-4 py-2 rounded-xl bg-white text-sky-950 font-bold text-xs transition';
+            renderLiterary();
+        }
+
+        function searchLiterary(val) {
+            currentLitQuery = val;
+            renderLiterary();
+        }
+
+        // Tombol Balas ke WhatsApp (082310811414 -> 6282310811414)
+        function sendToWhatsApp() {
+            const phone = '6282310811414';
+            const userName = appState.user.name || 'Penjelajah Laut';
+            const mood = appState.user.mood || 'Senang';
+            const points = appState.points;
+            const giftsCount = appState.unlockedGifts.length;
+
+            const message = `Halo! Aku ${userName} 🌊\nBaru aja selesai menjelajah web *Welcome To World - Blue Sea* 😚\nMood aku hari ini: *${mood}*, poin minigames: *${points} Poin*, dan aku udah buka *${giftsCount} Kotak Hadiah*!\nTerima kasih ya sudah bikin hariku tersenyum ✨💙`;
+            const url = `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
+            window.open(url, '_blank', 'noopener,noreferrer');
+        }
+
+        /**
+         * =================================================================
+         * 8. INISIALISASI SAAT HALAMAN SELESAI DIMUAT
+         * =================================================================
+         */
+        window.addEventListener('DOMContentLoaded', () => {
+            loadState();
+            changeOceanTheme(appState.theme);
+            createOceanBubbles();
+            setupFormValidation();
+
+            // Jika pengunjung sudah pernah mengisi data diri sebelumnya, pulihkan input
+            if (appState.user.isRegistered) {
+                document.getElementById('userName').value = appState.user.name;
+                document.getElementById('oceanAccessory').value = appState.user.accessory || 'Mutiara Biru 🦪';
+                selectedHobby = appState.user.hobby;
+                document.querySelectorAll('.hobby-pill').forEach(btn => {
+                    if (btn.getAttribute('data-hobby') === selectedHobby) {
+                        selectHobbyPill(btn);
+                    }
+                });
+            }
+
+            // Mulai selalu dari Halaman 1 (Gerbang Data Diri) agar alur berurutan terasa segar
+            goToStep(1);
+
+            // Inisialisasi semua minigame & konten
+            resetTTT();
+            renderQuiz();
+            initMemoryGame();
+            renderGiftBoxes();
+            renderLiterary();
+            updateGlobalUI();
+        });
+    </script>
+</body>
+</html>
